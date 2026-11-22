@@ -223,6 +223,7 @@ class Bot {
 		return await this.fetchAndMerge(user)
 	}
 
+	//essa função manda lembretes para os servidores
 	async sendContestReminder(contest) {
 		console.log("[sendReminder] Sending reminder for contest:", contest)
 		const guilds = await this.guildSchema.find({ notificationChannel: { $ne: null } })
@@ -239,7 +240,7 @@ class Bot {
 						this.i18n.get(null, "events.contest_notification", {
 							TIME: `<t:${contest.data.startTimeSeconds}:R>`,
 							START: `<t:${contest.data.startTimeSeconds}:F>`,
-							DURATION: msToTime(contest.data.durationSeconds * 1000),
+							DURATION: msToTime(contest.data.durationSeconds),
 							LINK: contest.data.url,
 						}),
 					)
