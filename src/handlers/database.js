@@ -4,9 +4,7 @@ class databaseHandler {
 	async connect() {
 		try {
 			mongoose.set("strictQuery", false)
-			mongoose.connect(process.env.MONGODB_URI, {
-				keepAlive: true,
-			})
+			mongoose.connect(process.env.MONGODB_URI)
 		} catch {
 			console.log("There was an error connecting to the database. Reconnecting...")
 			mongoose.connect(process.env.MONGODB_URI)
