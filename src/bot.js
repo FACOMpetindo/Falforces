@@ -9,6 +9,7 @@ const ONE_DAY = 24 * 60 * 60 * 1000
 class Bot {
 	achievements = require("./handlers/achievements.js")
 	config = require("./config.json")
+	contestsHandler = require("./handlers/contests.js")
 	databaseHandler = require("./handlers/database.js")
 	i18n = new I18n({ defaultLocale: "pt-BR" })
 	_contests = require("./utils/json/contests.json")
@@ -53,7 +54,7 @@ class Bot {
 			this.scheduler.loadContests(contests)
 
 			const fetchContests = async () => {
-				const everyContest = await fetch("https://competeapi.vercel.app/contests/upcoming/").then((res) => res.json())
+				const everyContest = await this.contestsHandler.upcoming()
 
 				for (const c of everyContest) {
 					if (!(await this.notificationSchema.findById(c.url))) {
@@ -65,7 +66,8 @@ class Bot {
 							color:
 								(c.site === "codeforces" && "#C12127") ||
 								(c.site === "codechef" && "#6E3B1B") ||
-								(c.site == "leetcode" && "#FFA116"),
+								(c.site == "leetcode" && "#FFA116") ||
+								(c.site == "atcoder" && "#F5F5F5"),
 							data: {
 								startTimeSeconds: c.startTime,
 								durationSeconds: c.duration,
