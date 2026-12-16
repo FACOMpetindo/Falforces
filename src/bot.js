@@ -9,6 +9,7 @@ const ONE_DAY = 24 * 60 * 60 * 1000
 class Bot {
 	achievements = require("./handlers/achievements.js")
 	config = require("./config.json")
+	contestsHandler = require("./handlers/contests.js")
 	databaseHandler = require("./handlers/database.js")
 	i18n = new I18n({ defaultLocale: "pt-BR" })
 	_contests = require("./utils/json/contests.json")
@@ -23,7 +24,8 @@ class Bot {
 	})
 
 	constructor() {
-		this.client.on("ready", () => {
+		this.client.on("error", console.error)
+		this.client.once("clientReady", async () => {
 			console.log("Bot online")
 			this.client.on("error", console.error)
 
@@ -43,17 +45,14 @@ class Bot {
 					},
 				],
 			})
-		})
 
-		this.client.login(process.env.TOKEN)
-		this.databaseHandler.connect(process.env.MONGODB_URI)
+			await this.databaseHandler.connect(process.env.MONGODB_URI)
 
-		this.client.on("ready", async () => {
 			const contests = await this.notificationSchema.find()
 			this.scheduler.loadContests(contests)
 
 			const fetchContests = async () => {
-				const everyContest = await fetch("https://competeapi.vercel.app/contests/upcoming/").then((res) => res.json())
+				const everyContest = await this.contestsHandler.upcoming()
 
 				for (const c of everyContest) {
 					if (!(await this.notificationSchema.findById(c.url))) {
@@ -65,7 +64,8 @@ class Bot {
 							color:
 								(c.site === "codeforces" && "#C12127") ||
 								(c.site === "codechef" && "#6E3B1B") ||
-								(c.site == "leetcode" && "#FFA116"),
+								(c.site == "leetcode" && "#FFA116") ||
+								(c.site == "atcoder" && "#F5F5F5"),
 							data: {
 								startTimeSeconds: c.startTime,
 								durationSeconds: c.duration,
@@ -86,6 +86,7 @@ class Bot {
 			await fetchContests()
 			setInterval(fetchContests, 1000 * 60 * 60 * 3)
 		})
+		this.client.login(process.env.TOKEN)
 	}
 
 	async editReply(interaction, { content, embeds, components, fetchReply = false }) {
@@ -231,7 +232,7 @@ class Bot {
 		for (const g of guilds) {
 			try {
 				const guild = await this.client.guilds.fetch(g.id)
-				const channel = guild.channels.cache.get(g.notificationChannel)
+				const channel = await guild.channels.fetch(g.notificationChannel).catch(() => null)
 				if (!channel) continue
 
 				const embed = this.createEmbed(contest.color)
@@ -240,7 +241,7 @@ class Bot {
 						this.i18n.get(null, "events.contest_notification", {
 							TIME: `<t:${contest.data.startTimeSeconds}:R>`,
 							START: `<t:${contest.data.startTimeSeconds}:F>`,
-							DURATION: msToTime(contest.data.durationSeconds),
+							DURATION: msToTime(contest.data.durationSeconds * 1000),
 							LINK: contest.data.url,
 						}),
 					)

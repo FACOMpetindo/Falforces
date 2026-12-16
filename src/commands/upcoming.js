@@ -19,20 +19,22 @@ module.exports = {
 
 			const upcomingContests = []
 			const addedContests = new Set()
+
 			for (const c of bot.scheduler.all()) {
-				if (upcomingContests.length >= 3) break
 				if (!addedContests.has(c.contest._id)) {
 					upcomingContests.push(c.contest)
 					addedContests.add(c.contest._id)
 				}
 			}
+
 			upcomingContests.sort((a, b) => a.data.startTimeSeconds - b.data.startTimeSeconds)
+			const nextThree = upcomingContests.slice(0, 3)
 
 			const embed = await bot
 				.createEmbed("#551976")
 				.setTitle(bot.i18n.get(interaction, "commands.upcoming.embed.title"))
 
-			for (const contest of upcomingContests) {
+			for (const contest of nextThree) {
 				embed.addFields({
 					name: contest.name,
 					value: bot.i18n.get(interaction, "commands.upcoming.embed.field_contest", {
@@ -44,7 +46,7 @@ module.exports = {
 				})
 			}
 
-			if (upcomingContests.length === 0) {
+			if (nextThree.length === 0) {
 				embed.setDescription(bot.i18n.get(interaction, "commands.upcoming.embed.field_no_contests"))
 			}
 
