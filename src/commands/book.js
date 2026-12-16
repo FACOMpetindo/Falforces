@@ -3,6 +3,10 @@ const { SlashCommandBuilder } = require("discord.js")
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName("book")
+		.setNameLocalizations({
+			"pt-BR": "livreto",
+			"es-ES": "libro",
+		})
 		.setDescription("Check out FACOMpetindo's competitive programming book")
 		.setDescriptionLocalizations({
 			"pt-BR": "Confira o livreto de programação competitiva do FACOMpetindo",
