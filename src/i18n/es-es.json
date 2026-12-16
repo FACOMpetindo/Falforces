@@ -1,11 +1,12 @@
 {
   "achievements": {
+    "unlocked_title": "🏆 ¡Nuevo(s) Logro(s) Desbloqueado(s)!",
     "first_blood": {
       "name": "Primera Sangre",
       "description": "Resuelve tu primer problema en Codeforces"
     },
     "journey_begins": {
-      "name": "El Viaje Comienza",
+      "name": "Comienza el Viaje",
       "description": "Resuelve 10 problemas en Codeforces"
     },
     "centurion": {
@@ -13,7 +14,7 @@
       "description": "Resuelve 100 problemas en Codeforces"
     },
     "tourist_archenemy": {
-      "name": "Archienemigo del tourist",
+      "name": "Archienemigo de tourist",
       "description": "Resuelve 500 problemas en Codeforces"
     },
     "comfort_zone": {
@@ -22,15 +23,27 @@
     },
     "breaking_barriers": {
       "name": "Rompiendo Barreras",
-      "description": "Resuelve tu primer problema con rating mayor que 1800"
+      "description": "Resuelve tu primer problema con rating mayor o igual a 1800"
+    },
+    "specialist_rank": {
+      "name": "Especialista",
+      "description": "Alcanza un rating de 1400 o superior en Codeforces"
+    },
+    "expert_rank": {
+      "name": "Experto",
+      "description": "Alcanza un rating de 1600 o superior en Codeforces"
     },
     "greedy_master": {
-      "name": "Maestro Codicioso",
+      "name": "Maestro Voraz",
       "description": "Resuelve 30 problemas con la etiqueta 'greedy'"
     },
     "dp_apprentice": {
       "name": "Aprendiz de Programación Dinámica",
       "description": "Resuelve 15 problemas con la etiqueta 'dp'"
+    },
+    "graph_explorer": {
+      "name": "Explorador de Grafos",
+      "description": "Resuelve 20 problemas con las etiquetas 'graphs' o 'trees'"
     },
     "tag_collector": {
       "name": "Coleccionista de Etiquetas",
@@ -39,6 +52,18 @@
     "lucky_7": {
       "name": "Suerte 7",
       "description": "Resuelve problemas durante 7 días consecutivos"
+    },
+    "night_owl": {
+      "name": "Búho Nocturno",
+      "description": "Resuelve un problema entre la medianoche y las 5 de la mañana"
+    },
+    "first_try": {
+      "name": "A la Primera",
+      "description": "Resuelve 10 problemas en el primer intento (sin fallar antes)"
+    },
+    "polyglot": {
+      "name": "Políglota",
+      "description": "Resuelve problemas en 3 lenguajes de programación diferentes"
     },
     "pick_your_team": {
       "name": "Elige Tu Equipo",
@@ -61,14 +86,14 @@
     "achievements": {
       "embed": {
         "title": "🏅 Insignias de {HANDLE} — Página {PAGE}/{TOTAL}"
-      } 
+      }
     },
     "botinfo": {
-      "response": ":house: Servidores: {SERVERS}\n:zap: Tiempo de actividad: {UPTIME}"
+      "response": ":house: Servidores: {SERVERS}\n:zap: Tiempo activo: {UPTIME}"
     },
     "challenge": {
       "embed": {
-        "title": "🎈 Desafío Personalizado",
+        "title": "🎈 Desafío personalizado",
         "field_easy": "🟢 Fácil",
         "field_medium": "🟡 Medio",
         "field_hard": "🔴 Difícil"
@@ -82,17 +107,21 @@
       }
     },
     "invite": {
-      "response": ":pushpin: Agrega Falforces ahora mismo a tu servidor y conviértete en un maestro de la programación competitiva: [Haz clic aquí](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
+      "response": ":pushpin: Añade Falforces ahora mismo a tu servidor y conviértete en un maestro de la programación competitiva: [Haz Clic Aquí](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },
     "daily": {
-      "title": "📌 Problema del Día — Codeforces",
-      "footer": "Problema de {DATE}"
+      "embed": {
+        "title": "📌 Problema del Día — {PLATFORM}",
+        "field_platform": "Plataforma",
+        "field_difficulty": "Dificultad",
+        "field_tags": "Etiquetas (haz clic para revelar)"
+      }
     },
     "match": {
       "no_matches": "Ninguna etiqueta relevante en común",
       "embed": {
         "title": ":heart_hands: Match de estilo algorítmico: {USER1} × {USER2}",
-        "description": "Basado en **todas las submissões**",
+        "description": "Basado en **todos los envíos**",
         "field_similarity": "Similitud",
         "field_top_tags": ":label: Principales etiquetas en común"
       }
@@ -100,7 +129,7 @@
     "stop": {
       "embed": {
         "title": ":no_bell: ¡Notificaciones Desactivadas!",
-        "description": "No recibirás más notificaciones sobre concursos."
+        "description": "Ya no recibirás notificaciones sobre concursos."
       }
     },
     "ping": {
@@ -118,27 +147,27 @@
       "contests": "🏆 Concursos participados: {CONTESTS}\n",
       "tags": "🏷️ Etiquetas favoritas: {TAG1}, {TAG2}, {TAG3}\n",
       "top_language": "🌐 Lenguaje más usado: {TOP_LANGUAGE}\n",
-      "submissions": "🖥️ Número de submissões: {SUBMISSIONS}",
-      "days_in_row": "📅  Mayor secuencia: {DAYS_IN_ROW} días\n",
+      "submissions": "🖥️ Número de envíos: {SUBMISSIONS}",
+      "days_in_row": "📅 Mayor racha: {DAYS_IN_ROW} días\n",
       "embed": {
         "description": "🚀 Rating actual: {RATING} | Máximo: {MAXRATING}\n👑 Rango actual: {RANK} | Máximo: {MAXRANK}",
-        "footer": "📸 Visto por última vez en: {LAST_SEEN} | 📋 Registrado en: {REGISTERED}"
+        "footer": "📸 Visto por última vez: {LAST_SEEN} | 📋 Registrado: {REGISTERED}"
       }
     },
     "stalk": {
       "response": "Últimos problemas que {FRIEND} resolvió... :telescope:",
-      "response_none": "{FRIEND} no resolvió ningún problema aún! :worried:"
+      "response_none": "¡{FRIEND} aún no ha resuelto ningún problema! :worried:"
     },
     "upcoming": {
       "embed": {
         "title": ":calendar: Próximos Concursos",
-        "field_no_contests": "¡Ningún concurso futuro encontrado! :thinking:",
-        "field_contest": "**Inicio:** {START}  :balloon:\n**Link:** {LINK}\n**Duración:** {DURATION}"
+        "field_no_contests": "¡No se encontraron concursos futuros! :thinking:",
+        "field_contest": "**Inicio:** {START}  :balloon:\n**Enlace:** {LINK}\n**Duración:** {DURATION}"
       }
     }
   },
   "events": {
-    "contest_notification": "¡El concurso comenzará {TIME}! :balloon:\n\n**Inicio:** {START}\n**Duración:** {DURATION}\n**Link:** {LINK}"
+    "contest_notification": "¡El concurso comenzará {TIME}! :balloon:\n\n**Inicio:** {START}\n**Duración:** {DURATION}\n**Enlace:** {LINK}"
   },
   "words": {
     "statistics": "Estadísticas",
@@ -147,9 +176,9 @@
     "problems": "Problemas"
   },
   "errors": {
-    "handle_not_found": "¡El usuario `{HANDLE}` no fue encontrado en Codeforces!",
+    "handle_not_found": "🕵️🔎 No se encontró al usuario con el handle `{HANDLE}` en Codeforces",
     "bot": "No puedes usar los comandos de Falbot porque eres un bot",
     "restricted": "Solo el desarrollador del bot puede ejecutar este comando.",
-    "exception": "Ocurrió un error al ejecutar este comando! Este error ha sido informado al desarrollador."
+    "exception": "¡Ocurrió un error al ejecutar este comando! Este error ha sido reportado al desarrollador."
   }
 }

@@ -1,5 +1,6 @@
 {
   "achievements": {
+    "unlocked_title": "🏆 Nova(s) Conquista(s) Desbloqueada(s)!",
     "first_blood": {
       "name": "Primeiro Sangue",
       "description": "Resolva seu primeiro problema no Codeforces"
@@ -22,7 +23,15 @@
     },
     "breaking_barriers": {
       "name": "Quebrando Barreiras",
-      "description": "Resolva seu primeiro problema com rating maior que 1800"
+      "description": "Resolva seu primeiro problema com rating maior ou igual a 1800"
+    },
+    "specialist_rank": {
+      "name": "Especialista",
+      "description": "Alcance rating 1400 ou superior no Codeforces"
+    },
+    "expert_rank": {
+      "name": "Expert",
+      "description": "Alcance rating 1600 ou superior no Codeforces"
     },
     "greedy_master": {
       "name": "Mestre Guloso",
@@ -32,6 +41,10 @@
       "name": "Aprendiz de Programação Dinâmica",
       "description": "Resolva 15 problemas com a tag 'dp'"
     },
+    "graph_explorer": {
+      "name": "Explorador de Grafos",
+      "description": "Resolva 20 problemas com as tags 'graphs' ou 'trees'"
+    },
     "tag_collector": {
       "name": "Colecionador de Tags",
       "description": "Resolva pelo menos um problema de 10 tags diferentes"
@@ -39,6 +52,18 @@
     "lucky_7": {
       "name": "Sortudo 7",
       "description": "Resolva problemas por 7 dias consecutivos"
+    },
+    "night_owl": {
+      "name": "Coruja Noturna",
+      "description": "Resolva um problema entre meia-noite e 5h da manhã"
+    },
+    "first_try": {
+      "name": "De Primeira",
+      "description": "Resolva 10 problemas na primeira tentativa (sem errar antes)"
+    },
+    "polyglot": {
+      "name": "Poliglota",
+      "description": "Resolva problemas em 3 linguagens de programação diferentes"
     },
     "pick_your_team": {
       "name": "Escolha Sua Equipe",
@@ -61,10 +86,10 @@
     "achievements": {
       "embed": {
         "title": "🏅 Insígnias de {HANDLE} — Página {PAGE}/{TOTAL}"
-      } 
+      }
     },
     "botinfo": {
-        "response": ":house: Servidores: {SERVERS}\n:zap: Uptime: {UPTIME}"
+      "response": ":house: Servidores: {SERVERS}\n:zap: Uptime: {UPTIME}"
     },
     "challenge": {
       "embed": {
@@ -85,8 +110,12 @@
       "response": ":pushpin: Adicione o Falforces agora mesmo no seu servidor e vire um mestre da programação competitiva: [Clique Aqui](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },
     "daily": {
-      "title": "📌 Problema do Dia — Codeforces",
-      "footer": "Problema de {DATE}"
+      "embed": {
+        "title": "📌 Problema do Dia — {PLATFORM}",
+        "field_platform": "Plataforma",
+        "field_difficulty": "Dificuldade",
+        "field_tags": "Tags (clique para revelar)"
+      }
     },
     "match": {
       "no_matches": "Nenhuma tag relevante em comum",

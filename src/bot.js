@@ -89,13 +89,13 @@ class Bot {
 		this.client.login(process.env.TOKEN)
 	}
 
-	async editReply(interaction, { content, embeds, components, fetchReply = false }) {
+	async editReply(interaction, { content, embeds, components, withResponse = false }) {
 		return await interaction
 			.editReply({
 				content,
 				embeds,
 				components,
-				fetchReply,
+				withResponse,
 			})
 			.catch((err) => {
 				console.error(err)

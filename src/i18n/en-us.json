@@ -1,5 +1,6 @@
 {
   "achievements": {
+    "unlocked_title": "🏆 New Achievement(s) Unlocked!",
     "first_blood": {
       "name": "First Blood",
       "description": "Solve your first problem on Codeforces"
@@ -18,11 +19,19 @@
     },
     "comfort_zone": {
       "name": "Comfort Zone",
-      "description": "Solve 20 problems with a rating of 1000 or lower"
+      "description": "Solve 20 problems with a rating less than or equal to 1000"
     },
     "breaking_barriers": {
       "name": "Breaking Barriers",
-      "description": "Solve your first problem with a rating greater than 1800"
+      "description": "Solve your first problem with a rating greater than or equal to 1800"
+    },
+    "specialist_rank": {
+      "name": "Specialist",
+      "description": "Reach a rating of 1400 or higher on Codeforces"
+    },
+    "expert_rank": {
+      "name": "Expert",
+      "description": "Reach a rating of 1600 or higher on Codeforces"
     },
     "greedy_master": {
       "name": "Greedy Master",
@@ -32,6 +41,10 @@
       "name": "Dynamic Programming Apprentice",
       "description": "Solve 15 problems with the 'dp' tag"
     },
+    "graph_explorer": {
+      "name": "Graph Explorer",
+      "description": "Solve 20 problems with the 'graphs' or 'trees' tags"
+    },
     "tag_collector": {
       "name": "Tag Collector",
       "description": "Solve at least one problem from 10 different tags"
@@ -40,17 +53,29 @@
       "name": "Lucky 7",
       "description": "Solve problems for 7 consecutive days"
     },
+    "night_owl": {
+      "name": "Night Owl",
+      "description": "Solve a problem between midnight and 5 AM"
+    },
+    "first_try": {
+      "name": "First Try",
+      "description": "Solve 10 problems on your first attempt (without any prior wrong submissions)"
+    },
+    "polyglot": {
+      "name": "Polyglot",
+      "description": "Solve problems in 3 different programming languages"
+    },
     "pick_your_team": {
       "name": "Pick Your Team",
       "description": "Be friends with 10 users on Codeforces"
     },
     "where_is_my_medal": {
-      "name": "Where is My Medal?",
+      "name": "Where's My Medal?",
       "description": "Participate in 10 contests on Codeforces"
     },
     "never_give_up": {
       "name": "Never Give Up",
-      "description": "Face the challenge of trying problems without solving them for the first time"
+      "description": "Face the challenge of attempting problems without solving them for the first time"
     },
     "community_helper": {
       "name": "Community Helper",
@@ -60,11 +85,11 @@
   "commands": {
     "achievements": {
       "embed": {
-        "title": "🏅 Achievements of {HANDLE} — Page {PAGE}/{TOTAL}"
-      } 
+        "title": "🏅 {HANDLE}'s Badges — Page {PAGE}/{TOTAL}"
+      }
     },
     "botinfo": {
-        "response": ":house: Servers: {SERVERS}\n:zap: Uptime: {UPTIME}"
+      "response": ":house: Servers: {SERVERS}\n:zap: Uptime: {UPTIME}"
     },
     "challenge": {
       "embed": {
@@ -77,16 +102,20 @@
     "contest": {
       "embed": {
         "title": ":bell: Notifications Enabled!",
-        "description": "You will receive notifications one day and one hour before each contest in the channel {CHANNEL}",
+        "description": "You will receive notifications one day and one hour before each contest in {CHANNEL}",
         "field_value": "**To disable notifications, use the `/stop` command**"
       }
     },
     "invite": {
-      "response": ":pushpin: Add Falforces to your server now and become a master of competitive programming: [Click Here](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
+      "response": ":pushpin: Add Falforces to your server right now and become a competitive programming master: [Click Here](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },
     "daily": {
-      "title": "📌 Daily Problem — Codeforces",
-      "footer": "Problem of {DATE}"
+      "embed": {
+        "title": "📌 Problem of the Day — {PLATFORM}",
+        "field_platform": "Platform",
+        "field_difficulty": "Difficulty",
+        "field_tags": "Tags (click to reveal)"
+      }
     },
     "match": {
       "no_matches": "No relevant tags in common",
@@ -94,7 +123,7 @@
         "title": ":heart_hands: Algorithmic Style Match: {USER1} × {USER2}",
         "description": "Based on **all submissions**",
         "field_similarity": "Similarity",
-        "field_top_tags": ":label: Top common tags"
+        "field_top_tags": ":label: Top Tags in Common"
       }
     },
     "stop": {
@@ -110,35 +139,35 @@
       "country": "🗺️ Country: {COUNTRY}\n",
       "city": "🏙️ City: {CITY}\n",
       "organization": "🏛️ Organization: {ORGANIZATION}\n",
-      "friends": "⭐ Number of friends: {FRIENDS}\n",
+      "friends": "⭐ Friends: {FRIENDS}\n",
       "contribution": "✍️ Contribution: {CONTRIBUTION}\n",
-      "tries": "🧠 Problems tried: {TRIES}\n",
+      "tries": "🧠 Problems attempted: {TRIES}\n",
       "solved": "🎈 Problems solved: {SOLVED}\n",
       "hardest": "🔥 Hardest problem: {HARDEST}",
       "contests": "🏆 Contests participated: {CONTESTS}\n",
       "tags": "🏷️ Favorite tags: {TAG1}, {TAG2}, {TAG3}\n",
       "top_language": "🌐 Most used language: {TOP_LANGUAGE}\n",
-      "submissions": "🖥️ Number of submissions: {SUBMISSIONS}",
-      "days_in_row": "📅  Longest streak: {DAYS_IN_ROW} days\n",
+      "submissions": "🖥️ Submissions: {SUBMISSIONS}",
+      "days_in_row": "📅 Longest streak: {DAYS_IN_ROW} days\n",
       "embed": {
         "description": "🚀 Current rating: {RATING} | Max: {MAXRATING}\n👑 Current rank: {RANK} | Max: {MAXRANK}",
-        "footer": "📸 Last seen on: {LAST_SEEN} | 📋 Registered on: {REGISTERED}"
+        "footer": "📸 Last seen: {LAST_SEEN} | 📋 Registered: {REGISTERED}"
       }
     },
     "stalk": {
-      "response": "Last problems that {FRIEND} did... :telescope:",
-      "response_none": "{FRIEND} didn't do any problems yet! :worried:"
+      "response": "Latest problems {FRIEND} solved... :telescope:",
+      "response_none": "{FRIEND} hasn't solved any problems yet! :worried:"
     },
     "upcoming": {
       "embed": {
         "title": ":calendar: Upcoming Contests",
         "field_no_contests": "No upcoming contests found! :thinking:",
-        "field_contest": "**Start:** {START}  :balloon:\n**Link:** {LINK}\n**Duration:** {DURATION}"
+        "field_contest": "**Starts:** {START}  :balloon:\n**Link:** {LINK}\n**Duration:** {DURATION}"
       }
     }
   },
   "events": {
-    "contest_notification": "The contest will start {TIME}! :balloon:\n\n**Start:** {START}\n**Duration:** {DURATION}\n**Link:** {LINK}"
+    "contest_notification": "The contest starts {TIME}! :balloon:\n\n**Starts:** {START}\n**Duration:** {DURATION}\n**Link:** {LINK}"
   },
   "words": {
     "statistics": "Statistics",
@@ -147,9 +176,9 @@
     "problems": "Problems"
   },
   "errors": {
-    "handle_not_found": "The user `{HANDLE}` was not found on Codeforces!",
-    "bot": "You can't use Falbot's commands because you are a bot",
-    "restricted": "Only the bot developer can run this command.",
-    "exception": "An error occurred when running this command! This error has been reported to the developer."
+    "handle_not_found": "🕵️🔎 User with handle `{HANDLE}` was not found on Codeforces",
+    "bot": "You cannot use Falbot's commands because you are a bot",
+    "restricted": "Only the bot developer can execute this command.",
+    "exception": "An error occurred while executing this command! This error has been reported to the developer."
   }
 }
