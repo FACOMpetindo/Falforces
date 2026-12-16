@@ -3,10 +3,13 @@ const { SlashCommandBuilder, PermissionFlagsBits } = require("discord.js")
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName("contest")
-		.setDescription("Use this command to be notified about upcoming Codeforces and AtCoder contests")
+		.setDescription(
+			"Use this command to be notified about upcoming Codeforces, LeetCode, AtCoder and CodeChef contests",
+		)
 		.setDescriptionLocalizations({
-			"pt-BR": "Use este comando para ser avisado sobre contests futuros do Codeforces e AtCoder",
-			"es-ES": "Usa este comando para recibir notificaciones sobre futuros concursos de Codeforces y AtCoder",
+			"pt-BR": "Use este comando para ser avisado sobre contests futuros do Codeforces, LeetCode, AtCoder e CodeChef",
+			"es-ES":
+				"Usa este comando para recibir notificaciones sobre futuros concursos de Codeforces, LeetCode, AtCoder y CodeChef",
 		})
 		.addChannelOption((channel) =>
 			channel
@@ -20,7 +23,7 @@ module.exports = {
 					"pt-BR": "Canal onde você deseja receber as notificações",
 					"es-ES": "Canal donde deseas recibir notificaciones",
 				})
-				.setRequired(true)
+				.setRequired(true),
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
 	execute: async ({ interaction, bot }) => {
@@ -34,7 +37,7 @@ module.exports = {
 				{
 					notificationChannel: channel.id,
 				},
-				{ upsert: true }
+				{ upsert: true },
 			)
 
 			const embed = await bot
