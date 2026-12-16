@@ -88,6 +88,9 @@
         "title": "🏅 Insignias de {HANDLE} — Página {PAGE}/{TOTAL}"
       }
     },
+    "book": {
+      "response": ":book: Manual de Programación Competitiva FACOMpetindo: [Haz Clic Aquí](https://facompetindo.gitbook.io/facompetindo)"
+    },
     "botinfo": {
       "response": ":house: Servidores: {SERVERS}\n:zap: Tiempo activo: {UPTIME}"
     },

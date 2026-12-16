@@ -88,6 +88,9 @@
         "title": "🏅 {HANDLE}'s Badges — Page {PAGE}/{TOTAL}"
       }
     },
+    "book": {
+      "response": ":book: FACOMpetindo Competitive Programming Handbook: [Click Here](https://facompetindo.gitbook.io/facompetindo)"
+    },
     "botinfo": {
       "response": ":house: Servers: {SERVERS}\n:zap: Uptime: {UPTIME}"
     },
