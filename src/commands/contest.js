@@ -8,8 +8,7 @@ module.exports = {
 		)
 		.setDescriptionLocalizations({
 			"pt-BR": "Use este comando para ser avisado sobre contests futuros do Codeforces, LeetCode, AtCoder e CodeChef",
-			"es-ES":
-				"Usa este comando para recibir notificaciones sobre futuros concursos de Codeforces, LeetCode, AtCoder y CodeChef",
+			"es-ES": "Recibe alertas de concursos próximos de Codeforces, LeetCode, AtCoder y CodeChef",
 		})
 		.addChannelOption((channel) =>
 			channel
