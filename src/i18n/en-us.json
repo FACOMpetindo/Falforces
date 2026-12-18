@@ -196,6 +196,29 @@
         "field_no_contests": "No upcoming contests found! :thinking:",
         "field_contest": "**Starts:** {START}  :balloon:\n**Link:** {LINK}\n**Duration:** {DURATION}"
       }
+    },
+    "vincular": {
+      "ver": {
+        "title": "🔗 {USERNAME}'s Linked Profiles",
+        "not_linked": "_Not linked_",
+        "line": "• **{PLATFORM}**: {VALUE}"
+      },
+      "desvincular": {
+        "success": "🗑️ Removed link for **{PLATFORM}**."
+      },
+      "conta": {
+        "success": "✅ **{PLATFORM}** account linked to `{HANDLE}`{EXTRA}.",
+        "extra_rating": "rating: {RATING}",
+        "extra_rank": "rank: {RANK}",
+        "extra_ranking": "ranking: #{RANKING}"
+      },
+      "errors": {
+        "invalid_format": "❌ Invalid handle format `{HANDLE}` for **{PLATFORM}**. Remove spaces or special characters and try again.",
+        "not_found": "🔍 Could not find profile `{HANDLE}` on **{PLATFORM}**. Check spelling (and casing) and try again.",
+        "timeout": "⏱️ **{PLATFORM}** took too long to respond while validating `{HANDLE}`. Try again in a moment.",
+        "network_error": "🌐 Connection error while querying **{PLATFORM}**. The platform may be unstable or blocking requests — try again later.",
+        "default": "❌ Could not validate handle `{HANDLE}` on **{PLATFORM}**."
+      }
     }
   },
   "events": {

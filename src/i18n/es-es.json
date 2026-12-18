@@ -196,6 +196,29 @@
         "field_no_contests": "¡No se encontraron concursos futuros! :thinking:",
         "field_contest": "**Inicio:** {START}  :balloon:\n**Enlace:** {LINK}\n**Duración:** {DURATION}"
       }
+    },
+    "vincular": {
+      "ver": {
+        "title": "🔗 Perfiles vinculados de {USERNAME}",
+        "not_linked": "_No vinculado_",
+        "line": "• **{PLATFORM}**: {VALUE}"
+      },
+      "desvincular": {
+        "success": "🗑️ Vínculo con **{PLATFORM}** eliminado."
+      },
+      "conta": {
+        "success": "✅ Cuenta de **{PLATFORM}** vinculada a `{HANDLE}`{EXTRA}.",
+        "extra_rating": "rating: {RATING}",
+        "extra_rank": "rank: {RANK}",
+        "extra_ranking": "ranking: #{RANKING}"
+      },
+      "errors": {
+        "invalid_format": "❌ El formato del handle `{HANDLE}` no es válido para **{PLATFORM}**. Elimina espacios o caracteres especiales e inténtalo de nuevo.",
+        "not_found": "🔍 No encontré el perfil `{HANDLE}` en **{PLATFORM}**. Revisa la ortografía (y mayúsculas/minúsculas) e inténtalo de nuevo.",
+        "timeout": "⏱️ **{PLATFORM}** tardó demasiado en responder al validar `{HANDLE}`. Inténtalo de nuevo en unos momentos.",
+        "network_error": "🌐 Error de conexión al consultar **{PLATFORM}**. La plataforma puede estar inestable o bloqueando solicitudes — inténtalo más tarde.",
+        "default": "❌ No pude validar el handle `{HANDLE}` en **{PLATFORM}**."
+      }
     }
   },
   "events": {
