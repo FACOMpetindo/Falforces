@@ -46,10 +46,13 @@ const profileSchema = new mongoose.Schema(
 		topLanguage: { type: String, default: "" },
 		maxDaysInRow: { type: Number, default: 0 },
 		lastFetched: { type: Number, default: 0 },
+		weeklySolved: { type: Number, default: 0 },
+		weeklyWeekKey: { type: String, default: null }, // ex.: "2026-W51"
+		lastSyncAt: { type: Date, default: null },
 	},
 	{
 		versionKey: false,
-	}
+	},
 )
 
 profileSchema.index({ platform: 1, handle: 1 }, { unique: true })

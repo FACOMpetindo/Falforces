@@ -120,7 +120,7 @@ function paginate() {
 			return {
 				embeds: [__embeds.at(cur)],
 				components: componentsToAdd,
-				fetchReply: true,
+				withResponse: true,
 			}
 		},
 	}

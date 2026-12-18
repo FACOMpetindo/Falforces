@@ -1,11 +1,12 @@
 {
   "achievements": {
+    "unlocked_title": "🏆 ¡Nuevo(s) Logro(s) Desbloqueado(s)!",
     "first_blood": {
       "name": "Primera Sangre",
       "description": "Resuelve tu primer problema en Codeforces"
     },
     "journey_begins": {
-      "name": "El Viaje Comienza",
+      "name": "Comienza el Viaje",
       "description": "Resuelve 10 problemas en Codeforces"
     },
     "centurion": {
@@ -13,7 +14,7 @@
       "description": "Resuelve 100 problemas en Codeforces"
     },
     "tourist_archenemy": {
-      "name": "Archienemigo del tourist",
+      "name": "Archienemigo de tourist",
       "description": "Resuelve 500 problemas en Codeforces"
     },
     "comfort_zone": {
@@ -22,15 +23,27 @@
     },
     "breaking_barriers": {
       "name": "Rompiendo Barreras",
-      "description": "Resuelve tu primer problema con rating mayor que 1800"
+      "description": "Resuelve tu primer problema con rating mayor o igual a 1800"
+    },
+    "specialist_rank": {
+      "name": "Especialista",
+      "description": "Alcanza un rating de 1400 o superior en Codeforces"
+    },
+    "expert_rank": {
+      "name": "Experto",
+      "description": "Alcanza un rating de 1600 o superior en Codeforces"
     },
     "greedy_master": {
-      "name": "Maestro Codicioso",
+      "name": "Maestro Voraz",
       "description": "Resuelve 30 problemas con la etiqueta 'greedy'"
     },
     "dp_apprentice": {
       "name": "Aprendiz de Programación Dinámica",
       "description": "Resuelve 15 problemas con la etiqueta 'dp'"
+    },
+    "graph_explorer": {
+      "name": "Explorador de Grafos",
+      "description": "Resuelve 20 problemas con las etiquetas 'graphs' o 'trees'"
     },
     "tag_collector": {
       "name": "Coleccionista de Etiquetas",
@@ -39,6 +52,18 @@
     "lucky_7": {
       "name": "Suerte 7",
       "description": "Resuelve problemas durante 7 días consecutivos"
+    },
+    "night_owl": {
+      "name": "Búho Nocturno",
+      "description": "Resuelve un problema entre la medianoche y las 5 de la mañana"
+    },
+    "first_try": {
+      "name": "A la Primera",
+      "description": "Resuelve 10 problemas en el primer intento (sin fallar antes)"
+    },
+    "polyglot": {
+      "name": "Políglota",
+      "description": "Resuelve problemas en 3 lenguajes de programación diferentes"
     },
     "pick_your_team": {
       "name": "Elige Tu Equipo",
@@ -61,46 +86,82 @@
     "achievements": {
       "embed": {
         "title": "🏅 Insignias de {HANDLE} — Página {PAGE}/{TOTAL}"
-      } 
+      }
+    },
+    "book": {
+      "response": ":book: Manual de Programación Competitiva FACOMpetindo: [Haz Clic Aquí](https://facompetindo.gitbook.io/facompetindo)"
     },
     "botinfo": {
-      "response": ":house: Servidores: {SERVERS}\n:zap: Tiempo de actividad: {UPTIME}"
+      "response": ":house: Servidores: {SERVERS}\n:zap: Tiempo activo: {UPTIME}"
     },
     "challenge": {
       "embed": {
-        "title": "🎈 Desafío Personalizado",
+        "title": "🎈 Desafío personalizado",
         "field_easy": "🟢 Fácil",
         "field_medium": "🟡 Medio",
         "field_hard": "🔴 Difícil"
       }
     },
-    "contest": {
+    "config": {
       "embed": {
-        "title": ":bell: ¡Notificaciones Activadas!",
-        "description": "Recibirás notificaciones un día y una hora antes de cada concurso en el canal {CHANNEL}",
-        "field_value": "**Para desactivar las notificaciones, usa el comando `/parar`**"
+        "title": "⚙️ Configuración del Servidor — FACOMpetindo",
+        "description": "Usa los menús de abajo para configurar los recordatorios de concursos y el problema diario.",
+        "field_notif_channel": "📢 Canal de Recordatorios",
+        "field_notif_role": "🔔 Rol Mencionado",
+        "field_daily_channel": "📌 Canal del Problema Diario",
+        "field_platforms": "🌐 Plataformas Activas",
+        "disabled": "Desactivado",
+        "no_role": "Ninguno (sin mención)",
+        "no_platforms": "Ninguna seleccionada"
+      },
+      "components": {
+        "placeholder_notif_channel": "📢 Seleccionar canal de recordatorios de concursos",
+        "placeholder_notif_role": "🔔 Seleccionar rol para mencionar en los recordatorios",
+        "placeholder_platforms": "🌐 Seleccionar plataformas para notificar",
+        "placeholder_daily_channel": "📌 Seleccionar canal del problema diario automático",
+        "button_clear_role": "Quitar Rol",
+        "button_disable_notif": "Desactivar Recordatorios",
+        "button_disable_daily": "Desactivar Diario"
       }
     },
+    "duel": {
+      "self_duel": "¡No puedes desafiarte a ti mismo!",
+      "bot_duel": "¡No puedes desafiar a un bot!",
+      "invalid_handle": "Handle de Codeforces inválido: `{HANDLE}`.",
+      "already_in_duel": "¡Uno de los jugadores ya está en un duelo activo!",
+      "invite_title": "⚔️ ¡Desafío de Duelo!",
+      "invite_desc": "¡{CHALLENGER} desafió a {OPPONENT} a un duelo en Codeforces!\n\n**Rating:** {RATING}\n**Tiempo:** {TIME} minutos",
+      "btn_accept": "Aceptar",
+      "btn_decline": "Rechazar",
+      "btn_check": "Verificar Envío",
+      "btn_give_up": "Rendirse",
+      "declined": "{OPPONENT} rechazó el duelo.",
+      "expired": "El desafío expiró sin respuesta.",
+      "no_problem": "No se encontró ningún problema sin resolver por ambos en ese rating.",
+      "started_title": "⚔️ ¡Duelo Iniciado!",
+      "started_desc": "{CHALLENGER} vs {OPPONENT}\n\n**Problema:** [{TITLE}]({URL})\n**Rating:** {RATING}\n**Termina:** {END_TIME}",
+      "winner": "🏆 **¡Fin del juego!** ¡{WINNER} resolvió el problema primero y ganó el duelo contra {LOSER}!",
+      "give_up": "🏳️ ¡{USER} se rindió! ¡{WINNER} gana el duelo!",
+      "draw": "⏰ ¡Tiempo agotado! El duelo entre {CHALLENGER} y {OPPONENT} terminó en **empate**."
+    },
     "invite": {
-      "response": ":pushpin: Agrega Falforces ahora mismo a tu servidor y conviértete en un maestro de la programación competitiva: [Haz clic aquí](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
+      "response": ":pushpin: Añade Falforces ahora mismo a tu servidor y conviértete en un maestro de la programación competitiva: [Haz Clic Aquí](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },
     "daily": {
-      "title": "📌 Problema del Día — Codeforces",
-      "footer": "Problema de {DATE}"
+      "embed": {
+        "title": "📌 Problema del Día — {PLATFORM}",
+        "field_platform": "Plataforma",
+        "field_difficulty": "Dificultad",
+        "field_tags": "Etiquetas (haz clic para revelar)"
+      }
     },
     "match": {
       "no_matches": "Ninguna etiqueta relevante en común",
       "embed": {
         "title": ":heart_hands: Match de estilo algorítmico: {USER1} × {USER2}",
-        "description": "Basado en **todas las submissões**",
+        "description": "Basado en **todos los envíos**",
         "field_similarity": "Similitud",
         "field_top_tags": ":label: Principales etiquetas en común"
-      }
-    },
-    "stop": {
-      "embed": {
-        "title": ":no_bell: ¡Notificaciones Desactivadas!",
-        "description": "No recibirás más notificaciones sobre concursos."
       }
     },
     "ping": {
@@ -118,27 +179,61 @@
       "contests": "🏆 Concursos participados: {CONTESTS}\n",
       "tags": "🏷️ Etiquetas favoritas: {TAG1}, {TAG2}, {TAG3}\n",
       "top_language": "🌐 Lenguaje más usado: {TOP_LANGUAGE}\n",
-      "submissions": "🖥️ Número de submissões: {SUBMISSIONS}",
-      "days_in_row": "📅  Mayor secuencia: {DAYS_IN_ROW} días\n",
+      "submissions": "🖥️ Número de envíos: {SUBMISSIONS}",
+      "days_in_row": "📅 Mayor racha: {DAYS_IN_ROW} días\n",
       "embed": {
         "description": "🚀 Rating actual: {RATING} | Máximo: {MAXRATING}\n👑 Rango actual: {RANK} | Máximo: {MAXRANK}",
-        "footer": "📸 Visto por última vez en: {LAST_SEEN} | 📋 Registrado en: {REGISTERED}"
+        "footer": "📸 Visto por última vez: {LAST_SEEN} | 📋 Registrado: {REGISTERED}"
       }
+    },
+    "ranking": {
+      "title_rating": "🏆 Ranking — Rating (Codeforces)",
+      "title_weekly": "🔥 Ranking — Resueltos esta semana",
+      "title_duels": "⚔️ Ranking — Victorias en duelo",
+      "empty": "Aún no hay suficientes datos en este servidor para este ranking.",
+      "guild_only": "Este comando solo se puede usar en un servidor.",
+      "btn_prev": "◀ Anterior",
+      "btn_next": "Siguiente ▶",
+      "footer_with_pos": "Página {PAGE}/{TOTAL} • Tu posición: #{POS}",
+      "footer_no_pos": "Página {PAGE}/{TOTAL}"
     },
     "stalk": {
       "response": "Últimos problemas que {FRIEND} resolvió... :telescope:",
-      "response_none": "{FRIEND} no resolvió ningún problema aún! :worried:"
+      "response_none": "¡{FRIEND} aún no ha resuelto ningún problema! :worried:"
     },
     "upcoming": {
       "embed": {
         "title": ":calendar: Próximos Concursos",
-        "field_no_contests": "¡Ningún concurso futuro encontrado! :thinking:",
-        "field_contest": "**Inicio:** {START}  :balloon:\n**Link:** {LINK}\n**Duración:** {DURATION}"
+        "field_no_contests": "¡No se encontraron concursos futuros! :thinking:",
+        "field_contest": "**Inicio:** {START}  :balloon:\n**Enlace:** {LINK}\n**Duración:** {DURATION}"
+      }
+    },
+    "vincular": {
+      "ver": {
+        "title": "🔗 Perfiles vinculados de {USERNAME}",
+        "not_linked": "_No vinculado_",
+        "line": "• **{PLATFORM}**: {VALUE}"
+      },
+      "desvincular": {
+        "success": "🗑️ Vínculo con **{PLATFORM}** eliminado."
+      },
+      "conta": {
+        "success": "✅ Cuenta de **{PLATFORM}** vinculada a `{HANDLE}`{EXTRA}.",
+        "extra_rating": "rating: {RATING}",
+        "extra_rank": "rank: {RANK}",
+        "extra_ranking": "ranking: #{RANKING}"
+      },
+      "errors": {
+        "invalid_format": "❌ El formato del handle `{HANDLE}` no es válido para **{PLATFORM}**. Elimina espacios o caracteres especiales e inténtalo de nuevo.",
+        "not_found": "🔍 No encontré el perfil `{HANDLE}` en **{PLATFORM}**. Revisa la ortografía (y mayúsculas/minúsculas) e inténtalo de nuevo.",
+        "timeout": "⏱️ **{PLATFORM}** tardó demasiado en responder al validar `{HANDLE}`. Inténtalo de nuevo en unos momentos.",
+        "network_error": "🌐 Error de conexión al consultar **{PLATFORM}**. La plataforma puede estar inestable o bloqueando solicitudes — inténtalo más tarde.",
+        "default": "❌ No pude validar el handle `{HANDLE}` en **{PLATFORM}**."
       }
     }
   },
   "events": {
-    "contest_notification": "¡El concurso comenzará {TIME}! :balloon:\n\n**Inicio:** {START}\n**Duración:** {DURATION}\n**Link:** {LINK}"
+    "contest_notification": "¡El concurso comenzará {TIME}! :balloon:\n\n**Inicio:** {START}\n**Duración:** {DURATION}\n**Enlace:** {LINK}"
   },
   "words": {
     "statistics": "Estadísticas",
@@ -147,9 +242,9 @@
     "problems": "Problemas"
   },
   "errors": {
-    "handle_not_found": "¡El usuario `{HANDLE}` no fue encontrado en Codeforces!",
+    "handle_not_found": "🕵️🔎 No se encontró al usuario con el handle `{HANDLE}` en Codeforces",
     "bot": "No puedes usar los comandos de Falbot porque eres un bot",
     "restricted": "Solo el desarrollador del bot puede ejecutar este comando.",
-    "exception": "Ocurrió un error al ejecutar este comando! Este error ha sido informado al desarrollador."
+    "exception": "¡Ocurrió un error al ejecutar este comando! Este error ha sido reportado al desarrollador."
   }
 }
