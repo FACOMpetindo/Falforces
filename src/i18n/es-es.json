@@ -131,6 +131,26 @@
         "field_value": "**Para desactivar las notificaciones, usa el comando `/parar`**"
       }
     },
+    "duel": {
+      "self_duel": "¡No puedes desafiarte a ti mismo!",
+      "bot_duel": "¡No puedes desafiar a un bot!",
+      "invalid_handle": "Handle de Codeforces inválido: `{HANDLE}`.",
+      "already_in_duel": "¡Uno de los jugadores ya está en un duelo activo!",
+      "invite_title": "⚔️ ¡Desafío de Duelo!",
+      "invite_desc": "¡{CHALLENGER} desafió a {OPPONENT} a un duelo en Codeforces!\n\n**Rating:** {RATING}\n**Tiempo:** {TIME} minutos",
+      "btn_accept": "Aceptar",
+      "btn_decline": "Rechazar",
+      "btn_check": "Verificar Envío",
+      "btn_give_up": "Rendirse",
+      "declined": "{OPPONENT} rechazó el duelo.",
+      "expired": "El desafío expiró sin respuesta.",
+      "no_problem": "No se encontró ningún problema sin resolver por ambos en ese rating.",
+      "started_title": "⚔️ ¡Duelo Iniciado!",
+      "started_desc": "{CHALLENGER} vs {OPPONENT}\n\n**Problema:** [{TITLE}]({URL})\n**Rating:** {RATING}\n**Termina:** {END_TIME}",
+      "winner": "🏆 **¡Fin del juego!** ¡{WINNER} resolvió el problema primero y ganó el duelo contra {LOSER}!",
+      "give_up": "🏳️ ¡{USER} se rindió! ¡{WINNER} gana el duelo!",
+      "draw": "⏰ ¡Tiempo agotado! El duelo entre {CHALLENGER} y {OPPONENT} terminó en **empate**."
+    },
     "invite": {
       "response": ":pushpin: Añade Falforces ahora mismo a tu servidor y conviértete en un maestro de la programación competitiva: [Haz Clic Aquí](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },

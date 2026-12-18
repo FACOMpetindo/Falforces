@@ -142,6 +142,26 @@
         "field_tags": "Tags (clique para revelar)"
       }
     },
+    "duel": {
+      "self_duel": "Você não pode desafiar a si mesmo!",
+      "bot_duel": "Você não pode desafiar um bot!",
+      "invalid_handle": "Handle do Codeforces inválido: `{HANDLE}`.",
+      "already_in_duel": "Um dos jogadores já está em um duelo em andamento!",
+      "invite_title": "⚔️ Desafio de Duelo!",
+      "invite_desc": "{CHALLENGER} desafiou {OPPONENT} para um duelo no Codeforces!\n\n**Rating:** {RATING}\n**Tempo:** {TIME} minutos",
+      "btn_accept": "Aceitar",
+      "btn_decline": "Recusar",
+      "btn_check": "Verificar Submissão",
+      "btn_give_up": "Desistir",
+      "declined": "{OPPONENT} recusou o duelo.",
+      "expired": "O desafio expirou sem resposta.",
+      "no_problem": "Nenhum problema encontrado com esse rating que nenhum dos dois tenha resolvido.",
+      "started_title": "⚔️ Duelo Iniciado!",
+      "started_desc": "{CHALLENGER} vs {OPPONENT}\n\n**Problema:** [{TITLE}]({URL})\n**Rating:** {RATING}\n**Acaba:** {END_TIME}",
+      "winner": "🏆 **Fim de jogo!** {WINNER} resolveu o problema primeiro e venceu o duelo contra {LOSER}!",
+      "give_up": "🏳️ {USER} desistiu! {WINNER} venceu o duelo!",
+      "draw": "⏰ Tempo esgotado! O duelo entre {CHALLENGER} e {OPPONENT} terminou em **empate**."
+    },
     "match": {
       "no_matches": "Nenhuma tag relevante em comum",
       "embed": {

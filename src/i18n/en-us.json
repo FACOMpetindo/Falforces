@@ -131,6 +131,26 @@
         "field_value": "**To disable notifications, use the `/stop` command**"
       }
     },
+    "duel": {
+      "self_duel": "You cannot challenge yourself!",
+      "bot_duel": "You cannot challenge a bot!",
+      "invalid_handle": "Invalid Codeforces handle: `{HANDLE}`.",
+      "already_in_duel": "One of the players is already in an active duel!",
+      "invite_title": "⚔️ Duel Challenge!",
+      "invite_desc": "{CHALLENGER} challenged {OPPONENT} to a Codeforces duel!\n\n**Rating:** {RATING}\n**Time:** {TIME} minutes",
+      "btn_accept": "Accept",
+      "btn_decline": "Decline",
+      "btn_check": "Check Submission",
+      "btn_give_up": "Forfeit",
+      "declined": "{OPPONENT} declined the duel.",
+      "expired": "The challenge expired with no response.",
+      "no_problem": "No unsolved problem found for both players at that rating.",
+      "started_title": "⚔️ Duel Started!",
+      "started_desc": "{CHALLENGER} vs {OPPONENT}\n\n**Problem:** [{TITLE}]({URL})\n**Rating:** {RATING}\n**Ends:** {END_TIME}",
+      "winner": "🏆 **Game over!** {WINNER} solved the problem first and won the duel against {LOSER}!",
+      "give_up": "🏳️ {USER} forfeited! {WINNER} wins the duel!",
+      "draw": "⏰ Time's up! The duel between {CHALLENGER} and {OPPONENT} ended in a **draw**."
+    },
     "invite": {
       "response": ":pushpin: Add Falforces to your server right now and become a competitive programming master: [Click Here](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },

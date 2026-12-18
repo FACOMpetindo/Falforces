@@ -62,6 +62,7 @@ module.exports = {
 			// and this is for select menus
 			const command = client.commands.get(interaction.customId.split(" ")[0])
 			if (interaction.customId.startsWith("config_")) return
+			if (interaction.customId.startsWith("duel_")) return
 
 			await command.execute({
 				guild: interaction.guild,
