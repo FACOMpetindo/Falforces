@@ -124,13 +124,6 @@
         "button_disable_daily": "Desactivar Diario"
       }
     },
-    "contest": {
-      "embed": {
-        "title": ":bell: ¡Notificaciones Activadas!",
-        "description": "Recibirás notificaciones un día y una hora antes de cada concurso en el canal {CHANNEL}",
-        "field_value": "**Para desactivar las notificaciones, usa el comando `/parar`**"
-      }
-    },
     "duel": {
       "self_duel": "¡No puedes desafiarte a ti mismo!",
       "bot_duel": "¡No puedes desafiar a un bot!",
@@ -169,12 +162,6 @@
         "description": "Basado en **todos los envíos**",
         "field_similarity": "Similitud",
         "field_top_tags": ":label: Principales etiquetas en común"
-      }
-    },
-    "stop": {
-      "embed": {
-        "title": ":no_bell: ¡Notificaciones Desactivadas!",
-        "description": "Ya no recibirás notificaciones sobre concursos."
       }
     },
     "ping": {

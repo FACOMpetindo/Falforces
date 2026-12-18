@@ -124,13 +124,6 @@
         "button_disable_daily": "Disable Daily"
       }
     },
-    "contest": {
-      "embed": {
-        "title": ":bell: Notifications Enabled!",
-        "description": "You will receive notifications one day and one hour before each contest in {CHANNEL}",
-        "field_value": "**To disable notifications, use the `/stop` command**"
-      }
-    },
     "duel": {
       "self_duel": "You cannot challenge yourself!",
       "bot_duel": "You cannot challenge a bot!",
@@ -169,12 +162,6 @@
         "description": "Based on **all submissions**",
         "field_similarity": "Similarity",
         "field_top_tags": ":label: Top Tags in Common"
-      }
-    },
-    "stop": {
-      "embed": {
-        "title": ":no_bell: Notifications Disabled!",
-        "description": "You will no longer receive notifications about contests."
       }
     },
     "ping": {

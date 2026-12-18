@@ -124,13 +124,6 @@
         "button_disable_daily": "Desativar Diário"
       }
     },
-    "contest": {
-      "embed": {
-        "title": ":bell: Notificações Ativadas!",
-        "description": "Você receberá notificações um dia e uma hora antes de cada contest no canal {CHANNEL}",
-        "field_value": "**Para desativar as notificações, use o comando `/parar`**"
-      }
-    },
     "invite": {
       "response": ":pushpin: Adicione o Falforces agora mesmo no seu servidor e vire um mestre da programação competitiva: [Clique Aqui](https://discord.com/oauth2/authorize?client_id=1348139773658796073)"
     },
@@ -169,12 +162,6 @@
         "description": "Baseado em **todas as submissões**",
         "field_similarity": "Similaridade",
         "field_top_tags": ":label: Principais tags em comum"
-      }
-    },
-    "stop": {
-      "embed": {
-        "title": ":no_bell: Notificações Desativadas!",
-        "description": "Você não receberá mais notificações sobre contests."
       }
     },
     "ping": {
