@@ -98,10 +98,6 @@ function buildComponents(bot, interaction, guildData) {
 module.exports = {
 	data: new SlashCommandBuilder()
 		.setName("config")
-		.setNameLocalizations({
-			"pt-BR": "config",
-			"es-ES": "config",
-		})
 		.setDescription("Configure contest reminders and daily problem settings for this server")
 		.setDescriptionLocalizations({
 			"pt-BR": "Configura os lembretes de contests e o problema diário deste servidor",
