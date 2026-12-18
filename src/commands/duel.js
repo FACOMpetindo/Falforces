@@ -5,6 +5,22 @@ const Profile = require("../schemas/profile")
 // Guarda os IDs de usuários atualmente em duelo (evita duelos simultâneos)
 const activeDuels = new Set()
 
+async function recordDuelResult(winnerId, loserId, isDraw = false) {
+	const now = new Date()
+	if (isDraw) {
+		await Promise.all([
+			User.updateOne({ _id: winnerId }, { $inc: { "stats.duel.draws": 1 }, $set: { "stats.duel.lastDuelAt": now } }),
+			User.updateOne({ _id: loserId }, { $inc: { "stats.duel.draws": 1 }, $set: { "stats.duel.lastDuelAt": now } }),
+		])
+		return
+	}
+
+	await Promise.all([
+		User.updateOne({ _id: winnerId }, { $inc: { "stats.duel.wins": 1 }, $set: { "stats.duel.lastDuelAt": now } }),
+		User.updateOne({ _id: loserId }, { $inc: { "stats.duel.losses": 1 }, $set: { "stats.duel.lastDuelAt": now } }),
+	])
+}
+
 async function resolveCodeforcesHandle(discordId, explicitHandle) {
 	if (explicitHandle) {
 		return { handle: explicitHandle.trim(), verified: null, source: "option" }
@@ -303,8 +319,14 @@ module.exports = {
 						hasSolvedProblem(handle1, problem.contestId, problem.index),
 						hasSolvedProblem(handle2, problem.contestId, problem.index),
 					])
-					if (s1) return finishDuel(t("winner", { WINNER: `<@${challenger.id}>`, LOSER: `<@${opponent.id}>` }))
-					if (s2) return finishDuel(t("winner", { WINNER: `<@${opponent.id}>`, LOSER: `<@${challenger.id}>` }))
+					if (s1) {
+						await recordDuelResult(challenger.id, opponent.id)
+						return finishDuel(t("winner", { WINNER: `<@${challenger.id}>`, LOSER: `<@${opponent.id}>` }))
+					}
+					if (s2) {
+						await recordDuelResult(opponent.id, challenger.id)
+						return finishDuel(t("winner", { WINNER: `<@${opponent.id}>`, LOSER: `<@${challenger.id}>` }))
+					}
 				}
 
 				checkInterval = setInterval(checkSubmissions, 30 * 1000)
@@ -318,6 +340,7 @@ module.exports = {
 					await btn.deferUpdate()
 					if (btn.customId === "duel_give_up") {
 						const winnerId = btn.user.id === challenger.id ? opponent.id : challenger.id
+						await recordDuelResult(winnerId, btn.user.id)
 						return finishDuel(t("give_up", { USER: `<@${btn.user.id}>`, WINNER: `<@${winnerId}>` }))
 					}
 					if (btn.customId === "duel_check") {
@@ -330,6 +353,7 @@ module.exports = {
 					activeDuels.delete(challenger.id)
 					activeDuels.delete(opponent.id)
 					if (reason === "time" && !finished) {
+						await recordDuelResult(challenger.id, opponent.id, true)
 						await finishDuel(t("draw", { CHALLENGER: `<@${challenger.id}>`, OPPONENT: `<@${opponent.id}>` }))
 					}
 				})

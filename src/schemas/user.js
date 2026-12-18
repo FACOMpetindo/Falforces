@@ -17,6 +17,14 @@ const userSchema = mongoose.Schema(
 			codechef: { type: Boolean, default: false },
 		},
 		linkedAt: { type: Date, default: null },
+		stats: {
+			duel: {
+				wins: { type: Number, default: 0 },
+				losses: { type: Number, default: 0 },
+				draws: { type: Number, default: 0 },
+				lastDuelAt: { type: Date, default: null },
+			},
+		},
 	},
 	{
 		versionKey: false,

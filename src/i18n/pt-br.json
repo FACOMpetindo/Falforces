@@ -186,6 +186,17 @@
         "footer": "📸 Visto por último em: {LAST_SEEN} | 📋 Registrado em: {REGISTERED}"
       }
     },
+    "ranking": {
+      "title_rating": "🏆 Ranking — Rating (Codeforces)",
+      "title_weekly": "🔥 Ranking — Resolvidos na semana",
+      "title_duels": "⚔️ Ranking — Vitórias em duelo",
+      "empty": "Ainda não há dados suficientes neste servidor para este ranking.",
+      "guild_only": "Este comando só pode ser usado em um servidor.",
+      "btn_prev": "◀ Anterior",
+      "btn_next": "Próxima ▶",
+      "footer_with_pos": "Página {PAGE}/{TOTAL} • Sua posição: #{POS}",
+      "footer_no_pos": "Página {PAGE}/{TOTAL}"
+    },
     "stalk": {
       "response": "Últimos problemas que {FRIEND} fez... :telescope:",
       "response_none": "{FRIEND} não fez nenhum problema ainda! :worried:"
