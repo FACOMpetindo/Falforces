@@ -191,7 +191,6 @@
       "title_weekly": "🔥 Ranking — Resolvidos na semana",
       "title_duels": "⚔️ Ranking — Vitórias em duelo",
       "empty": "Ainda não há dados suficientes neste servidor para este ranking.",
-      "guild_only": "Este comando só pode ser usado em um servidor.",
       "btn_prev": "◀ Anterior",
       "btn_next": "Próxima ▶",
       "footer_with_pos": "Página {PAGE}/{TOTAL} • Sua posição: #{POS}",
@@ -245,6 +244,7 @@
     "handle_not_found": "🕵️🔎 Usuário com o handle `{HANDLE}` não encontrado no Codeforces",
     "bot": "Você não pode usar os comandos do Falbot porque você é um bot",
     "restricted": "Apenas o desenvolvedor do bot pode executar este comando.",
-    "exception": "Ocorreu um erro ao executar este comando! Este erro foi relatado ao desenvolvedor."
+    "exception": "Ocorreu um erro ao executar este comando! Este erro foi relatado ao desenvolvedor.",
+    "guild_only": "Este comando só pode ser usado em um servidor."
   }
 }

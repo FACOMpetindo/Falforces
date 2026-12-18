@@ -282,7 +282,10 @@ module.exports = {
 		const t = (key, vars) => bot.i18n.get(interaction, `commands.ranking.${key}`, vars)
 
 		if (!interaction.guild) {
-			return interaction.reply({ content: t("guild_only"), flags: MessageFlags.Ephemeral })
+			return interaction.reply({
+				content: bot.i18n.get(interaction, "errors.guild_only"),
+				flags: MessageFlags.Ephemeral,
+			})
 		}
 
 		const type = interaction.options.getString("type")

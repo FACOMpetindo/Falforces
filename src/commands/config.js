@@ -109,6 +109,13 @@ module.exports = {
 		try {
 			await interaction.deferReply({ flags: MessageFlags.Ephemeral })
 
+			if (!interaction.guild) {
+				return interaction.reply({
+					content: bot.i18n.get(interaction, "errors.guild_only"),
+					flags: MessageFlags.Ephemeral,
+				})
+			}
+
 			let guildData = await bot.guildSchema.findById(interaction.guild.id)
 			if (!guildData) {
 				guildData = await bot.guildSchema.create({ _id: interaction.guild.id })

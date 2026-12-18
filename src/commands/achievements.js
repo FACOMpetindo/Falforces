@@ -21,11 +21,18 @@ module.exports = {
 					"pt-BR": "Nome do usuário no codeforces",
 					"es-ES": "Nombre del usuario en codeforces",
 				})
-				.setRequired(true)
+				.setRequired(true),
 		),
 	execute: async ({ interaction, bot }) => {
 		try {
 			await interaction.deferReply().catch(() => {})
+
+			if (!interaction.guild) {
+				return interaction.reply({
+					content: bot.i18n.get(interaction, "errors.guild_only"),
+					flags: MessageFlags.Ephemeral,
+				})
+			}
 
 			let user = await bot.loadUser(interaction.options.getString("user"), "codeforces").catch(async (error) => {
 				throw new Error("User not found", { cause: interaction.options.getString("user") })
@@ -59,7 +66,7 @@ module.exports = {
 							HANDLE: user.handle,
 							PAGE: page + 1,
 							TOTAL: total,
-						})
+						}),
 					)
 					.setDescription(achievements)
 				embeds.push(embed)
