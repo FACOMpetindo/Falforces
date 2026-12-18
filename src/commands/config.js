@@ -126,6 +126,8 @@ module.exports = {
 
 			collector.on("collect", async (i) => {
 				try {
+					await i.deferUpdate()
+
 					if (i.customId === "config_notif_channel") {
 						guildData.notificationChannel = i.values[0]
 					} else if (i.customId === "config_notif_role") {
@@ -144,7 +146,7 @@ module.exports = {
 
 					await guildData.save()
 
-					await i.update({
+					await i.editReply({
 						embeds: [buildConfigEmbed(bot, interaction, guildData)],
 						components: buildComponents(bot, interaction, guildData),
 					})
