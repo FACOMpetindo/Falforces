@@ -3,3 +3,4 @@ config.json
 .env
 .vscode
 .DS_Store
+src/restarts.json
