@@ -119,7 +119,56 @@ async function getCodechefDaily(today) {
 	}
 }
 
+async function getDailyProblem() {
+	const today = getTodayDateString()
+	if (cachedDaily.date === today && cachedDaily.problem) {
+		return cachedDaily.problem
+	}
+
+	const platforms = [getCodeforcesDaily, getAtcoderDaily, getLeetcodeDaily, getCodechefDaily]
+	const platformIndex = getDeterministicIndex(`${today}:platform`, platforms.length)
+
+	let problem
+	try {
+		problem = await platforms[platformIndex](today)
+	} catch (err) {
+		console.error("Falha na plataforma sorteada, usando fallback Codeforces:", err)
+		problem = await getCodeforcesDaily(today)
+	}
+
+	cachedDaily = { date: today, problem }
+	return problem
+}
+
+function buildDailyEmbed(bot, interaction, problem) {
+	const tagsText = problem.tags.length > 0 ? `||${problem.tags.join(", ")}||` : "—"
+
+	return bot
+		.createEmbed(problem.color)
+		.setTitle(bot.i18n.get(interaction, "commands.daily.embed.title", { PLATFORM: problem.platform }))
+		.setDescription(`**[${problem.title}](${problem.url})**`)
+		.addFields(
+			{
+				name: bot.i18n.get(interaction, "commands.daily.embed.field_platform"),
+				value: problem.platform,
+				inline: true,
+			},
+			{
+				name: bot.i18n.get(interaction, "commands.daily.embed.field_difficulty"),
+				value: problem.difficulty,
+				inline: true,
+			},
+			{
+				name: bot.i18n.get(interaction, "commands.daily.embed.field_tags"),
+				value: tagsText,
+				inline: true,
+			},
+		)
+}
+
 module.exports = {
+	getDailyProblem,
+	buildDailyEmbed,
 	data: new SlashCommandBuilder()
 		.setName("daily")
 		.setNameLocalizations({
@@ -135,44 +184,8 @@ module.exports = {
 	execute: async ({ interaction, bot }) => {
 		try {
 			await interaction.deferReply().catch(() => {})
-
-			const today = getTodayDateString()
-			let problem = cachedDaily.date === today ? cachedDaily.problem : null
-
-			if (!problem) {
-				const platforms = [getCodeforcesDaily, getAtcoderDaily, getLeetcodeDaily, getCodechefDaily]
-				const platformIndex = getDeterministicIndex(`${today}:platform`, platforms.length)
-
-				try {
-					problem = await platforms[platformIndex](today)
-				} catch (err) {
-					console.error("Falha na plataforma sorteada, usando fallback Codeforces:", err)
-					problem = await getCodeforcesDaily(today)
-				}
-
-				cachedDaily = { date: today, problem }
-			}
-
-			const tagsText = problem.tags.length > 0 ? `||${problem.tags.join(", ")}||` : "—"
-
-			const embed = bot
-				.createEmbed(problem.color)
-				.setTitle(bot.i18n.get(interaction, "commands.daily.embed.title", { PLATFORM: problem.platform }))
-				.setDescription(`**[${problem.title}](${problem.url})**`)
-				.addFields(
-					{
-						name: bot.i18n.get(interaction, "commands.daily.embed.field_platform"),
-						value: problem.platform,
-						inline: true,
-					},
-					{
-						name: bot.i18n.get(interaction, "commands.daily.embed.field_difficulty"),
-						value: problem.difficulty,
-						inline: true,
-					},
-					{ name: bot.i18n.get(interaction, "commands.daily.embed.field_tags"), value: tagsText, inline: true },
-				)
-
+			const problem = await getDailyProblem()
+			const embed = buildDailyEmbed(bot, interaction, problem)
 			await interaction.editReply({ embeds: [embed] })
 		} catch (error) {
 			console.error(`daily: ${error}`)

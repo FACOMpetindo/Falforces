@@ -102,6 +102,28 @@
         "field_hard": "🔴 Difícil"
       }
     },
+    "config": {
+      "embed": {
+        "title": "⚙️ Configurações do Servidor — FACOMpetindo",
+        "description": "Use os menus abaixo para configurar os lembretes de contests e o problema diário.",
+        "field_notif_channel": "📢 Canal de Lembretes",
+        "field_notif_role": "🔔 Cargo Mencionado",
+        "field_daily_channel": "📌 Canal do Problema Diário",
+        "field_platforms": "🌐 Plataformas Ativas",
+        "disabled": "Desativado",
+        "no_role": "Nenhum (sem menção)",
+        "no_platforms": "Nenhuma selecionada"
+      },
+      "components": {
+        "placeholder_notif_channel": "📢 Selecionar canal de lembretes de contests",
+        "placeholder_notif_role": "🔔 Selecionar cargo para mencionar nos lembretes",
+        "placeholder_platforms": "🌐 Selecionar plataformas para notificar",
+        "placeholder_daily_channel": "📌 Selecionar canal do problema diário automático",
+        "button_clear_role": "Remover Cargo",
+        "button_disable_notif": "Desativar Lembretes",
+        "button_disable_daily": "Desativar Diário"
+      }
+    },
     "contest": {
       "embed": {
         "title": ":bell: Notificações Ativadas!",

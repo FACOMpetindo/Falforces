@@ -102,6 +102,28 @@
         "field_hard": "🔴 Difícil"
       }
     },
+    "config": {
+      "embed": {
+        "title": "⚙️ Configuración del Servidor — FACOMpetindo",
+        "description": "Usa los menús de abajo para configurar los recordatorios de concursos y el problema diario.",
+        "field_notif_channel": "📢 Canal de Recordatorios",
+        "field_notif_role": "🔔 Rol Mencionado",
+        "field_daily_channel": "📌 Canal del Problema Diario",
+        "field_platforms": "🌐 Plataformas Activas",
+        "disabled": "Desactivado",
+        "no_role": "Ninguno (sin mención)",
+        "no_platforms": "Ninguna seleccionada"
+      },
+      "components": {
+        "placeholder_notif_channel": "📢 Seleccionar canal de recordatorios de concursos",
+        "placeholder_notif_role": "🔔 Seleccionar rol para mencionar en los recordatorios",
+        "placeholder_platforms": "🌐 Seleccionar plataformas para notificar",
+        "placeholder_daily_channel": "📌 Seleccionar canal del problema diario automático",
+        "button_clear_role": "Quitar Rol",
+        "button_disable_notif": "Desactivar Recordatorios",
+        "button_disable_daily": "Desactivar Diario"
+      }
+    },
     "contest": {
       "embed": {
         "title": ":bell: ¡Notificaciones Activadas!",

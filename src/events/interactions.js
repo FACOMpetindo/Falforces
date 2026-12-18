@@ -61,6 +61,7 @@ module.exports = {
 		} else if (interaction.isStringSelectMenu()) {
 			// and this is for select menus
 			const command = client.commands.get(interaction.customId.split(" ")[0])
+			if (interaction.customId.startsWith("config_")) return
 
 			await command.execute({
 				guild: interaction.guild,

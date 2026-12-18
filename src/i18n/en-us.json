@@ -102,6 +102,28 @@
         "field_hard": "🔴 Hard"
       }
     },
+    "config": {
+      "embed": {
+        "title": "⚙️ Server Settings — FACOMpetindo",
+        "description": "Use the menus below to configure contest reminders and the daily problem.",
+        "field_notif_channel": "📢 Reminders Channel",
+        "field_notif_role": "🔔 Mentioned Role",
+        "field_daily_channel": "📌 Daily Problem Channel",
+        "field_platforms": "🌐 Active Platforms",
+        "disabled": "Disabled",
+        "no_role": "None (no mention)",
+        "no_platforms": "None selected"
+      },
+      "components": {
+        "placeholder_notif_channel": "📢 Select contest reminders channel",
+        "placeholder_notif_role": "🔔 Select role to mention in reminders",
+        "placeholder_platforms": "🌐 Select platforms to notify",
+        "placeholder_daily_channel": "📌 Select automatic daily problem channel",
+        "button_clear_role": "Remove Role",
+        "button_disable_notif": "Disable Reminders",
+        "button_disable_daily": "Disable Daily"
+      }
+    },
     "contest": {
       "embed": {
         "title": ":bell: Notifications Enabled!",

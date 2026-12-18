@@ -1,4 +1,5 @@
 const { Client, GatewayIntentBits, Collection, EmbedBuilder, ActivityType } = require("discord.js")
+const { getDailyProblem, buildDailyEmbed } = require("./commands/daily.js")
 const { loadEvents } = require("./handlers/events.js")
 const { loadCommands } = require("./handlers/commands.js")
 const I18n = require("./handlers/i18n.js")
@@ -27,7 +28,6 @@ class Bot {
 		this.client.on("error", console.error)
 		this.client.once("clientReady", async () => {
 			console.log("Bot online")
-			this.client.on("error", console.error)
 
 			this.client.events = new Collection()
 			this.client.commands = new Collection()
@@ -85,17 +85,31 @@ class Bot {
 
 			await fetchContests()
 			setInterval(fetchContests, 1000 * 60 * 60 * 3)
+
+			let lastDailySentDate = null
+
+			const checkDailyProblem = async () => {
+				const now = new Date(Date.now() - 3 * 60 * 60 * 1000)
+				const today = now.toISOString().slice(0, 10)
+				const hour = now.getUTCHours()
+
+				if (hour === 9 && lastDailySentDate !== today) {
+					lastDailySentDate = today
+					await this.sendDailyProblem()
+				}
+			}
+
+			setInterval(checkDailyProblem, 60 * 1000)
 		})
 		this.client.login(process.env.TOKEN)
 	}
 
-	async editReply(interaction, { content, embeds, components, withResponse = false }) {
+	async editReply(interaction, { content, embeds, components }) {
 		return await interaction
 			.editReply({
 				content,
 				embeds,
 				components,
-				withResponse,
 			})
 			.catch((err) => {
 				console.error(err)
@@ -226,12 +240,22 @@ class Bot {
 
 	//essa função manda lembretes para os servidores
 	async sendContestReminder(contest) {
-		console.log("[sendReminder] Sending reminder for contest:", contest)
+		console.log("[sendReminder] Sending reminder for contest:", contest.name)
 		const guilds = await this.guildSchema.find({ notificationChannel: { $ne: null } })
+
+		const url = contest.data.url.toLowerCase()
+		const site =
+			(url.includes("codeforces") && "codeforces") ||
+			(url.includes("atcoder") && "atcoder") ||
+			(url.includes("leetcode") && "leetcode") ||
+			(url.includes("codechef") && "codechef") ||
+			null
 
 		for (const g of guilds) {
 			try {
-				const guild = await this.client.guilds.fetch(g.id)
+				if (site && Array.isArray(g.platforms) && !g.platforms.includes(site)) continue
+
+				const guild = await this.client.guilds.fetch(g._id)
 				const channel = await guild.channels.fetch(g.notificationChannel).catch(() => null)
 				if (!channel) continue
 
@@ -247,11 +271,35 @@ class Bot {
 					)
 					.setURL(contest.data.url)
 
-				await channel.send({ embeds: [embed] })
+				const content = g.notificationRole ? `<@&${g.notificationRole}>` : undefined
+				await channel.send({ content, embeds: [embed] })
 			} catch (err) {
 				console.error("[sendReminder] Error:", err)
 			}
 		}
+	}
+
+	async sendDailyProblem() {
+		const guilds = await this.guildSchema.find({ dailyChannel: { $ne: null } })
+		if (guilds.length === 0) return
+
+		const problem = await getDailyProblem()
+		const embed = buildDailyEmbed(this, null, problem)
+
+		for (const g of guilds) {
+			try {
+				const guild = await this.client.guilds.fetch(g._id).catch(() => null)
+				if (!guild) continue
+
+				const channel = await guild.channels.fetch(g.dailyChannel).catch(() => null)
+				if (!channel) continue
+
+				await channel.send({ embeds: [embed] })
+			} catch (err) {
+				console.error(`[sendDailyProblem] Error in guild ${g._id}:`, err)
+			}
+		}
+		console.log(`[sendDailyProblem] Sent daily problem (${problem.platform}) to ${guilds.length} guild(s).`)
 	}
 
 	createEmbed(color = "Random") {
