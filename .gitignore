@@ -3,4 +3,5 @@ config.json
 .env
 .vscode
 .DS_Store
+package-lock.json
 src/restarts.json
