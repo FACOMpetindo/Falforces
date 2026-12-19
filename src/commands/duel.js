@@ -247,7 +247,7 @@ module.exports = {
 			})
 
 			const inviteCollector = msg.createMessageComponentCollector({
-				time: 60 * 1000,
+				time: 10 * 60 * 1000,
 				filter: (i) => i.user.id === opponent.id,
 			})
 
