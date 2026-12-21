@@ -1,4 +1,26 @@
 class Contests {
+	parseCodechefDate(item) {
+		if (item.contest_start_date_iso) {
+			const parsed = Date.parse(item.contest_start_date_iso)
+			if (!Number.isNaN(parsed)) return parsed
+		}
+
+		const raw = String(item.contest_start_date || "").trim()
+		if (!raw) return NaN
+
+		// Se já vier com Z ou offset (+/-HH:MM), parseia direto
+		if (/[zZ]|[+-]\d{2}:?\d{2}$/.test(raw)) {
+			return Date.parse(raw)
+		}
+
+		// CodeChef costuma enviar em IST (UTC+5:30), ex.: "21 Dec 2026  19:00:00" ou "2026-12-21 19:00:00"
+		const normalized = raw.replace(/\s+/, "T")
+		const withIstOffset = Date.parse(`${normalized}+05:30`)
+		if (!Number.isNaN(withIstOffset)) return withIstOffset
+
+		return Date.parse(raw)
+	}
+
 	async getCodechef() {
 		try {
 			const response = await fetch(
@@ -7,18 +29,22 @@ class Contests {
 			const json = await response.json()
 			const data = json.future_contests || []
 
-			return data.map((item) => {
-				const startTime = new Date(item.contest_start_date).getTime()
-				const duration = Number(item.contest_duration) * 60 * 1000
-				return {
-					site: "codechef",
-					title: item.contest_name,
-					startTime,
-					duration,
-					endTime: startTime + duration,
-					url: "https://www.codechef.com/" + item.contest_code,
-				}
-			})
+			return data
+				.map((item) => {
+					const startTime = this.parseCodechefDate(item)
+					if (Number.isNaN(startTime)) return null
+
+					const duration = Number(item.contest_duration) * 60 * 1000
+					return {
+						site: "codechef",
+						title: item.contest_name,
+						startTime,
+						duration,
+						endTime: startTime + duration,
+						url: "https://www.codechef.com/" + item.contest_code,
+					}
+				})
+				.filter(Boolean)
 		} catch (error) {
 			console.error("CodeChef error:", error)
 			return []
