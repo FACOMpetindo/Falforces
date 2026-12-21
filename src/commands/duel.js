@@ -57,10 +57,15 @@ async function getUserInfo(handle) {
 }
 
 function calculateFairRating(user1, user2) {
-	const r1 = user1.rating ?? 1000
-	const r2 = user2.rating ?? 1000
+	const r1 = user1.rating > 0 ? user1.rating : 800
+	const r2 = user2.rating > 0 ? user2.rating : 800
 	const avg = (r1 + r2) / 2
-	const rounded = Math.round(avg / 100) * 100
+	let rounded = Math.round(avg / 100) * 100
+
+	if (Math.abs(r1 - r2) >= 200) {
+		rounded -= 100
+	}
+
 	return Math.max(800, Math.min(3500, rounded))
 }
 
