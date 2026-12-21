@@ -72,7 +72,7 @@ class Bot {
 	scheduler = new (require("./handlers/scheduler.js"))(this)
 	client = new Client({
 		shards: "auto",
-		intents: [GatewayIntentBits.Guilds],
+		intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers],
 	})
 
 	constructor() {
