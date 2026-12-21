@@ -159,7 +159,6 @@ async function getRankingEntries(guild, type) {
 					maxRating: p.maxRating ?? p.rating ?? 0,
 				}
 			})
-			.filter((e) => e.rating > 0)
 			.sort((a, b) => b.rating - a.rating || b.maxRating - a.maxRating)
 	}
 
